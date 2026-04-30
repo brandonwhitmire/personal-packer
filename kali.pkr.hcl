@@ -6,13 +6,21 @@ locals {
   kali_disk_size_gib = 40
 }
 
+variable "kali_iso_url" {
+  type = string
+}
+
+variable "kali_iso_checksum" {
+  type = string
+}
+
 source "qemu" "kali" {
   cpus              = 2
   memory            = 4096
   disk_size         = local.kali_disk_size_gib * 1024
   headless          = false
-  iso_url           = "https://kali.download/base-images/current/kali-linux-2025.3-installer-amd64.iso"
-  iso_checksum      = "file:https://kali.download/base-images/current/SHA256SUMS"
+  iso_url           = var.kali_iso_url
+  iso_checksum      = var.kali_iso_checksum
   http_directory    = "."
   efi_boot          = true
   efi_firmware_code = "/usr/share/edk2/x64/OVMF_CODE.4m.fd"
