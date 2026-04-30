@@ -19,9 +19,8 @@ sudo pacman -S packer
 # QEMU Plugin
 packer plugins install github.com/hashicorp/qemu
 
-# Build
-packer build archlinux.pkr.hcl
-export TMPDIR=~/.cache/packer/ ; packer build kali.pkr.hcl  # /tmp is normally too small for a Kali VM
+# Build with automatic latest Kali ISO resolution and TMPDIR override
+./0_build.sh
 
 # Add image to Vagrant boxes
 vagrant box add --name arch-box output-arch/arch-box-libvirt-*.box
@@ -34,7 +33,7 @@ vagrant box remove kali-box
 ---
 
 # Debug build
-PACKER_LOG=1 packer build -on-error=ask .
+PACKER_LOG=1 ./0_build.sh -on-error=ask
 ```
 
 - **Packer Docs**: <https://www.packer.io/docs>
